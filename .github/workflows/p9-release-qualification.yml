@@ -155,7 +155,9 @@ jobs:
         # Cargo.lock périmé par rapport à son manifeste ; la résolution depuis
         # des sources figées par révision reste déterministe et l'upstream
         # FLAT doit rafraîchir son lock de son côté.
-        run: cargo +1.89.0 test --features wgpu --tests -- --nocapture
+        # Keep the full suite and the real Vulkan device gate; avoid concurrent
+        # llvmpipe device initialization after the observed SIGSEGV in wgpu_device.
+        run: cargo +1.89.0 test --features wgpu --tests -- --nocapture --test-threads=1
 
       - name: Replay SciRust FLAT M15 compile-time contract
         working-directory: scirust

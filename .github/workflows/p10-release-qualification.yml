@@ -185,7 +185,8 @@ jobs:
         # Cargo.lock périmé par rapport à son manifeste ; la résolution depuis
         # des sources figées par révision reste déterministe et l'upstream
         # FLAT doit rafraîchir son lock de son côté.
-        run: cargo +1.89.0 test --features wgpu --tests -- --nocapture
+        # Avoid concurrent llvmpipe device initialization while running every test.
+        run: cargo +1.89.0 test --features wgpu --tests -- --nocapture --test-threads=1
 
       - name: Replay P10.3 resident grouped training parity on lavapipe
         working-directory: scirust

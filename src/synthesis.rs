@@ -934,10 +934,7 @@ fn is_trivial_conjecture(a: &Expr, b: &Expr) -> bool {
         Expr::Div(x, y) => matches!(x.as_ref(), Expr::X) && matches!(y.as_ref(), Expr::Const(_)),
         _ => false,
     };
-    if (is_bare_x(a) && is_scale_of_x(b)) || (is_bare_x(b) && is_scale_of_x(a)) {
-        return true;
-    }
-    false
+    (is_bare_x(a) && is_scale_of_x(b)) || (is_bare_x(b) && is_scale_of_x(a))
 }
 
 /// Une expression contient-elle la variable `x` ?

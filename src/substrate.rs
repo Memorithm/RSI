@@ -55,8 +55,8 @@ impl Substrate {
         // M·Mᵀ/n + 0.1·I  => symétrique définie positive
         let spd = |n: usize, scale: f64, rng: &mut Rng| -> Matrix {
             let mut raw = Matrix::zeros(n, n);
-            for k in 0..n * n {
-                raw.data[k] = rng.normal(0.0, scale);
+            for entry in &mut raw.data {
+                *entry = rng.normal(0.0, scale);
             }
             let mut out = Matrix::zeros(n, n);
             for i in 0..n {
@@ -80,8 +80,8 @@ impl Substrate {
         let a = spd(n_hardware, 0.3, rng);
         let b = spd(n_software, 0.3, rng);
         let mut c = Matrix::zeros(n_hardware, n_software);
-        for k in 0..n_hardware * n_software {
-            c.data[k] = rng.normal(0.0, 0.2);
+        for entry in &mut c.data {
+            *entry = rng.normal(0.0, 0.2);
         }
         Substrate::new(h, o, a, b, c)
     }

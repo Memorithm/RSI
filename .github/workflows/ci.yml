@@ -30,7 +30,7 @@ env:
 jobs:
   check:
     name: build · test · clippy
-    runs-on: [self-hosted, Linux, X64, memorithm-ci, dell-general, ci-light, trusted-main]
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - name: Checkout
